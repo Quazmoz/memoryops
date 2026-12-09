@@ -1,2 +1,4 @@
 {
+    "memoryops.apiUrl": "http://localhost:8080",
+    "memoryops.workspaceId": "019eec36-bfd0-7f01-8e4e-f594e376de3c"
 }

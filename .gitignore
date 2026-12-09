@@ -23,3 +23,12 @@
 /extensions/vscode-memoryops/node_modules/
 /extensions/vscode-memoryops/out/
 /extensions/vscode-memoryops/*.tsbuildinfo
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
+
+# repo-local agent tooling (ponytail + graft)
+.agent-tools/ponytail-graft/node_modules/
+.agent-tools/ponytail-graft/state/
+.claude/.ponytail-active
+.claude/.ponytail-statusline-nudged
