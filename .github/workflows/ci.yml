@@ -6,10 +6,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   rust:
     name: Rust checks and tests
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     services:
       postgres:
         image: postgres:16
@@ -47,6 +52,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -108,9 +115,12 @@ jobs:
   openapi:
     name: OpenAPI lint
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install Node.js
         uses: actions/setup-node@v6
@@ -132,6 +142,7 @@ jobs:
   integration-tests:
     name: Ignored integration tests
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     env:
       DATABASE_URL: postgres://memoryops:memoryops@localhost:15432/memoryops_test
       REDIS_URL: redis://localhost:16379
@@ -141,6 +152,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -163,7 +176,7 @@ jobs:
         run: sqlx migrate run
 
       - name: Run ignored tests
-        run: cargo test --workspace --all-features -- --include-ignored
+        run: cargo test --workspace --all-features -- --ignored
 
       - name: Stop dependencies
         if: always()
